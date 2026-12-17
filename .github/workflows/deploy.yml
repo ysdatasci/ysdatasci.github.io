@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/chinese]
   workflow_dispatch:
 
 permissions:
@@ -10,19 +10,54 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+      - name: Check out English source
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: english
+      - name: Check out Chinese source
+        uses: actions/checkout@v7
+        with:
+          ref: codex/chinese
+          path: chinese
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
-          build-cmd: npm run check && npm run build
+          cache: npm
+          cache-dependency-path: |
+            english/package-lock.json
+            chinese/package-lock.json
+      - name: Install English dependencies
+        run: npm ci
+        working-directory: english
+      - name: Check and build English site
+        run: npm run check && npm run build
+        working-directory: english
+      - name: Install Chinese dependencies
+        run: npm ci
+        working-directory: chinese
+      - name: Check and build Chinese site
+        run: npm run check && npm run build
+        working-directory: chinese
+        env:
+          SITE_BASE: /zh
+      - name: Assemble bilingual site
+        run: |
+          mkdir -p site/zh
+          cp -a english/dist/. site/
+          cp -a chinese/dist/. site/zh/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
 
   deploy:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/chinese'
     needs: build
     runs-on: ubuntu-latest
     permissions:

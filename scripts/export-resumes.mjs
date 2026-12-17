@@ -1,10 +1,12 @@
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
-import { mkdir, copyFile } from "node:fs/promises";
+import { mkdir, copyFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const port = 4332;
+const { locale } = JSON.parse(await readFile(resolve(root, "src/data/profile.json"), "utf8"));
+if (!["en", "zh"].includes(locale)) throw new Error("Unsupported profile locale");
 const server = spawn(process.execPath, ["node_modules/astro/astro.js", "preview", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: root, stdio: "ignore",
 });
@@ -25,9 +27,9 @@ try {
   await mkdir(resolve(root, "output/pdf"), { recursive: true });
   await mkdir(resolve(root, "public/assets/resumes"), { recursive: true });
   await mkdir(resolve(root, "dist/assets/resumes"), { recursive: true });
-  for (const locale of ["en", "zh"]) {
+  {
     const page = await browser.newPage({ viewport: { width: 1000, height: 1200 } });
-    await page.goto(`http://127.0.0.1:${port}/${locale === "en" ? "resume/" : "zh/resume/"}`, { waitUntil: "networkidle" });
+    await page.goto(`http://127.0.0.1:${port}/resume/`, { waitUntil: "networkidle" });
     await page.emulateMedia({ media: "print" });
     await page.evaluate(() => document.fonts.ready);
     const overflow = await page.locator(".sheet").evaluateAll(sheets => sheets.map((sheet, index) => {
@@ -43,9 +45,9 @@ try {
     await page.close();
     console.log(`Exported ${filename}`);
   }
-  // Preserve the previously published Chinese résumé URL.
-  await copyFile(resolve(root, "output/pdf/yansong-huang-resume-zh.pdf"), resolve(root, "public/assets/huang-yansong-resume.pdf"));
-  await copyFile(resolve(root, "output/pdf/yansong-huang-resume-zh.pdf"), resolve(root, "dist/assets/huang-yansong-resume.pdf"));
+  // Preserve the previously published résumé URL for this language branch.
+  await copyFile(resolve(root, `output/pdf/yansong-huang-resume-${locale}.pdf`), resolve(root, "public/assets/huang-yansong-resume.pdf"));
+  await copyFile(resolve(root, `output/pdf/yansong-huang-resume-${locale}.pdf`), resolve(root, "dist/assets/huang-yansong-resume.pdf"));
 } finally {
   await browser?.close();
   server.kill("SIGTERM");

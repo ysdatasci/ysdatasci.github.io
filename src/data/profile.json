@@ -17,22 +17,51 @@
     {
       "name": "Product Design & Delivery",
       "description": "Competitive research, requirements analysis and MVP scoping for B2B SaaS; prototypes, PRDs, UML diagrams and acceptance checklists; coordination with engineering and QA.",
-      "tools": ["Axure", "Figma", "PRDs", "UML", "ZenTao"]
+      "tools": [
+        "Axure",
+        "Figma",
+        "PRDs",
+        "UML",
+        "ZenTao"
+      ]
     },
     {
       "name": "AI & Knowledge Graphs",
       "description": "Knowledge graph research, graph construction and skill-matching analysis. Prompt engineering, Skills, MCP and AI coding tools to support product prototypes and documentation.",
-      "tools": ["Knowledge Graphs", "Cosine Similarity", "Prompt Engineering", "Skills / MCP", "Claude Code", "Codex"]
+      "tools": [
+        "Knowledge Graphs",
+        "Cosine Similarity",
+        "Prompt Engineering",
+        "Skills / MCP",
+        "Claude Code",
+        "Codex"
+      ]
     },
     {
       "name": "Analytics & Metrics",
       "description": "Define business metrics, collect and clean data from multiple sources, perform statistical analysis and visualization, and turn findings into product questions and improvement proposals.",
-      "tools": ["SQL", "Python", "Pandas", "Excel", "Power BI", "Tableau", "SPSS / Stata"]
+      "tools": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Excel",
+        "Power BI",
+        "Tableau",
+        "SPSS / Stata"
+      ]
     },
     {
       "name": "Data Engineering",
       "description": "Practical experience with ETL, layered warehouse modeling, SQL optimization and orchestration. Understanding of lakehouse architecture and real-time pipelines supports technical product discussions.",
-      "tools": ["PySpark / Spark", "Flink SQL", "Kafka", "Airflow", "Doris / Iceberg", "MySQL / Hive", "Docker"]
+      "tools": [
+        "PySpark / Spark",
+        "Flink SQL",
+        "Kafka",
+        "Airflow",
+        "Doris / Iceberg",
+        "MySQL / Hive",
+        "Docker"
+      ]
     }
   ],
   "experience": [
@@ -67,7 +96,14 @@
       "dateRange": "Apr 2026 - May 2026",
       "description": "Implemented hourly transaction value, 10-minute unique visitors and category sales metrics. Used Flink SQL for watermarks, event-time windows and UV deduplication, with JDBC Lookup Joins against 5,000+ product-category dimension records. Deployed six types of middleware with Docker Compose, connecting Kafka ingestion, Flink computation, MySQL enrichment and Elasticsearch storage, and validated stored results.",
       "link": "",
-      "skills": ["Metric Design", "Flink SQL", "Kafka", "MySQL", "Elasticsearch", "Docker Compose"]
+      "skills": [
+        "Metric Design",
+        "Flink SQL",
+        "Kafka",
+        "MySQL",
+        "Elasticsearch",
+        "Docker Compose"
+      ]
     },
     {
       "name": "Nanhu Easy Meals",
@@ -75,7 +111,14 @@
       "dateRange": "Feb 2024 - May 2024",
       "description": "Designed a campus food-delivery system to address congestion during peak dining hours, with a WeChat mini program for students and a web administration interface. Managed the project and participated in user research, product modeling, implementation and testing, organizing core features for menu management, order processing and business reporting.",
       "link": "",
-      "skills": ["User Research", "Product Modeling", "Project Management", "UML", "Java / Python", "MySQL"]
+      "skills": [
+        "User Research",
+        "Product Modeling",
+        "Project Management",
+        "UML",
+        "Java / Python",
+        "MySQL"
+      ]
     },
     {
       "name": "Outfit Journal · fit_check",
@@ -83,7 +126,11 @@
       "dateRange": "Ongoing exploration",
       "description": "Exploring AI outfit recommendations and outfit logging around users' own wardrobes, turning everyday needs for clothing organization, outfit selection and record keeping into lightweight product features.",
       "link": "",
-      "skills": ["AI Recommendations", "User Scenarios", "Product Design"]
+      "skills": [
+        "AI Recommendations",
+        "User Scenarios",
+        "Product Design"
+      ]
     },
     {
       "name": "Nutrition Tracker · calorie_calculate",
@@ -91,7 +138,11 @@
       "dateRange": "Ongoing",
       "description": "A calorie-tracking and diet-management platform for fitness enthusiasts, supporting energy-expenditure calculations, nutrition analysis and structured records. Explores how data tools can support everyday health management.",
       "link": "https://github.com/ysdatasci/calorie_calculate",
-      "skills": ["Data Calculations", "Nutrition Analysis", "Web App"]
+      "skills": [
+        "Data Calculations",
+        "Nutrition Analysis",
+        "Web App"
+      ]
     },
     {
       "name": "Hanzi Stroke Master",
@@ -99,7 +150,12 @@
       "dateRange": "Ongoing",
       "description": "Automates the creation of Chinese handwriting practice materials, including grid-based stroke-order worksheets, numbered strokes and document export.",
       "link": "https://github.com/ysdatasci/hanzi-stroke-master",
-      "skills": ["Requirements Analysis", "Document Generation", "Education Tools", "Automation"]
+      "skills": [
+        "Requirements Analysis",
+        "Document Generation",
+        "Education Tools",
+        "Automation"
+      ]
     }
   ],
   "research": [
@@ -109,7 +165,13 @@
       "dateRange": "Dec 2024 - Apr 2025",
       "description": "Investigated the mismatch between AI talent supply and demand using 40,000+ recruitment, company and course records. Cleaned and normalized the data, then constructed job-skill and major-course-skill knowledge graphs. Used cosine similarity to assess skill gaps between employer demand and university curricula, informing a development framework involving society, employers, universities and individuals.",
       "link": "",
-      "skills": ["Knowledge Graphs", "Skill Matching", "Cosine Similarity", "Python", "Multi-source Analytics"]
+      "skills": [
+        "Knowledge Graphs",
+        "Skill Matching",
+        "Cosine Similarity",
+        "Python",
+        "Multi-source Analytics"
+      ]
     },
     {
       "name": "Typhoon Yagi Social Media Intelligence",
@@ -117,7 +179,12 @@
       "dateRange": "Sep 2024 - Oct 2024",
       "description": "Collected 609 public-opinion records from platforms including Weibo, Bilibili and Xiaohongshu, alongside sentiment analysis, activity measurement and keyword extraction on 58,322 text records. Visualized propagation and sentiment patterns in Tableau and produced an analysis report with recommendations for emergency communication.",
       "link": "",
-      "skills": ["SnowNLP", "TF-IDF", "Tableau", "Social Media Analysis"]
+      "skills": [
+        "SnowNLP",
+        "TF-IDF",
+        "Tableau",
+        "Social Media Analysis"
+      ]
     },
     {
       "name": "Community Eldercare Service Models",
@@ -125,7 +192,12 @@
       "dateRange": "Sep 2023 - Dec 2024",
       "description": "Led fieldwork across 9 communities and 9 parks in Wuhan, collecting 2,500+ questionnaires and over 40,000 Chinese characters of field notes. Used statistical analysis to identify gaps between eldercare resources and service needs, and proposed service models including time banking and smart eldercare.",
       "link": "",
-      "skills": ["User Research", "Team Coordination", "Statistical Analysis", "Service Design"]
+      "skills": [
+        "User Research",
+        "Team Coordination",
+        "Statistical Analysis",
+        "Service Design"
+      ]
     }
   ],
   "education": [
@@ -134,7 +206,9 @@
       "emblem": "/assets/schools/hust-emblem.png",
       "degree": "Master's in Library and Information Science · In progress",
       "dateRange": "Sep 2026 - Present",
-      "achievements": ["Admitted through postgraduate recommendation; current research focuses on knowledge graphs."]
+      "achievements": [
+        "Admitted through postgraduate recommendation; current research focuses on knowledge graphs."
+      ]
     },
     {
       "school": "Central China Normal University",
@@ -158,7 +232,13 @@
     "Shuren Individual Scholarship"
   ],
   "certificates": [
-    "CET-4 / CET-6", "National Computer Rank Examination Level 3: Database Technology", "HCCDA-AI",
-    "App Development with Swift Certificate", "Senior High School Mathematics Teaching Qualification", "Mandarin Proficiency Level 2-A", "China C1 Driving License"
-  ]
+    "CET-4 / CET-6",
+    "National Computer Rank Examination Level 3: Database Technology",
+    "HCCDA-AI",
+    "App Development with Swift Certificate",
+    "Senior High School Mathematics Teaching Qualification",
+    "Mandarin Proficiency Level 2-A",
+    "China C1 Driving License"
+  ],
+  "locale": "en"
 }

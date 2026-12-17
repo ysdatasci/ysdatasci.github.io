@@ -1,13 +1,12 @@
 ---
-import { getSiteConfig, getLabels, getNavigation, type Locale } from "../config";
+import { getSiteConfig, getLabels, getNavigation, getAlternateResume, type Locale } from "../config";
 interface Props { locale?: Locale; }
 const { locale = "en" } = Astro.props;
 const siteConfig = getSiteConfig(locale);
 const ui = getLabels(locale);
 import SocialLinks from "./SocialLinks.astro";
 const navigation = getNavigation(locale);
-const otherLocale = locale === "en" ? "zh" : "en";
-const other = getSiteConfig(otherLocale);
+const otherResume = getAlternateResume(locale);
 ---
 
 <footer id="contact" class="relative bg-gray-50 border-t border-gray-200" style={`--accent-color: ${siteConfig.accentColor}`}>
@@ -20,7 +19,7 @@ const other = getSiteConfig(otherLocale);
         <a href={`mailto:${siteConfig.social.email}`} class="text-sm text-gray-600 hover:text-[var(--accent-color)] break-all">{siteConfig.social.email}</a>
         <a href={`tel:${siteConfig.social.phone}`} class="text-sm text-gray-600 hover:text-[var(--accent-color)]">{siteConfig.social.phoneLabel}</a>
         <a href={siteConfig.resume} download class="text-sm text-gray-600 hover:text-[var(--accent-color)]">{ui.downloadPdf} ↗</a>
-        <a href={other.resume} download class="text-sm text-gray-600 hover:text-[var(--accent-color)]">{ui.otherResume} ↗</a>
+        <a href={otherResume} download class="text-sm text-gray-600 hover:text-[var(--accent-color)]">{ui.otherResume} ↗</a>
       </div>
       <div class="flex flex-col lg:items-end gap-6">
         <nav aria-label={ui.footerNav} class="flex flex-wrap gap-x-6 gap-y-3">

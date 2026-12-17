@@ -1,8 +1,18 @@
-import en from "./data/en.json";
-import zh from "./data/zh.json";
+import profile from "./data/profile.json";
 
 export type Locale = "en" | "zh";
-export type SiteConfig = typeof en;
+export type SiteConfig = typeof profile;
+export const siteLocale = profile.locale as Locale;
+
+export function getAssetPath(path: string) {
+  return `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`;
+}
+
+export function getAlternateResume(locale: Locale = siteLocale) {
+  return locale === "en"
+    ? "/zh/assets/resumes/yansong-huang-resume-zh.pdf"
+    : "/assets/resumes/yansong-huang-resume-en.pdf";
+}
 
 const labels = {
   en: {
@@ -33,15 +43,20 @@ const labels = {
   },
 };
 
-export function getSiteConfig(locale: Locale = "en"): SiteConfig {
-  return locale === "zh" ? zh : en;
+export function getSiteConfig(locale: Locale = siteLocale): SiteConfig {
+  if (locale !== siteLocale) throw new Error("This branch contains one language; use the corresponding language branch.");
+  return {
+    ...profile,
+    resume: getAssetPath(profile.resume),
+    education: profile.education.map(education => ({ ...education, emblem: getAssetPath(education.emblem) })),
+  };
 }
 
-export function getLabels(locale: Locale = "en") {
+export function getLabels(locale: Locale = siteLocale) {
   return labels[locale];
 }
 
-export function getNavigation(locale: Locale = "en") {
+export function getNavigation(locale: Locale = siteLocale) {
   const ui = getLabels(locale);
   return ["about", "experience", "projects", "research", "education", "contact"].map((id, index) => ({
     href: `#${id}`, label: ui.navigation[index], short: ui.shortNavigation[index],
