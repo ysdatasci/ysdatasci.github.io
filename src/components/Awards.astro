@@ -1,0 +1,24 @@
+---
+import { siteConfig } from "../config";
+---
+
+<section id="awards" class="p-8 sm:p-12 md:p-16 lg:p-24">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+    <div class="lg:col-span-4">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900">荣誉证书</h2>
+      <div class="w-[75px] h-[5px] mt-2 rounded-full" style={`background-color: ${siteConfig.accentColor}`}></div>
+    </div>
+    <div class="lg:col-span-8 space-y-8">
+      {[{ title: "荣誉与奖项", items: siteConfig.awards }, { title: "资格与证书", items: siteConfig.certificates }].map((group) => (
+        <div class="rounded-lg border border-gray-100 p-4 sm:p-5 md:p-6 shadow-sm">
+          <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-4">{group.title}</h3>
+          <ul class="flex flex-wrap gap-3">
+            {group.items.map((item) => (
+              <li class="px-3 sm:px-4 py-2 rounded-full bg-gray-100 text-sm sm:text-base text-gray-700">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

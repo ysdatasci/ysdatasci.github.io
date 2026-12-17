@@ -1,0 +1,30 @@
+---
+const navigation = [
+  { href: "#about", label: "关于我", short: "关于" },
+  { href: "#experience", label: "实习经历", short: "实习" },
+  { href: "#projects", label: "项目实践", short: "项目" },
+  { href: "#research", label: "研究探索", short: "研究" },
+  { href: "#education", label: "教育背景", short: "教育" },
+  { href: "#contact", label: "联系", short: "联系" },
+];
+---
+
+<header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <nav aria-label="主导航" class="max-w-7xl mx-auto px-4 sm:px-8 py-4">
+    <ul class="flex flex-wrap items-center gap-3 sm:gap-8 justify-center">
+      {navigation.map((item) => (
+        <li><a href={item.href} class="inline-block py-2 text-xs sm:text-base text-gray-700 hover:text-black transition-colors font-medium whitespace-nowrap"><span class="sm:hidden">{item.short}</span><span class="hidden sm:inline">{item.label}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById("header");
+  const updateHeader = () => {
+    header?.classList.toggle("bg-white/80", window.scrollY > 100);
+    header?.classList.toggle("backdrop-blur-sm", window.scrollY > 100);
+  };
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+</script>
