@@ -1,7 +1,7 @@
 {
-  "name": "Yansong Huang",
+  "name": "Eason Huang",
   "title": "AI Products · Knowledge Graphs · Data Science",
-  "description": "Yansong Huang's portfolio: a master's student at Huazhong University of Science and Technology researching knowledge graphs and exploring AI and data products. Experience in B2B SaaS, data engineering and real-time analytics.",
+  "description": "Eason Huang's portfolio: a master's student at Huazhong University of Science and Technology researching knowledge graphs and exploring AI and data products. Experience in B2B SaaS, data engineering and real-time analytics.",
   "accentColor": "#1d4ed8",
   "location": "Master's student · Huazhong University of Science and Technology",
   "focus": "Career interests: AI Product Management / AI & Data Products",
@@ -12,7 +12,7 @@
     "phoneLabel": "+86 158 7227 2358",
     "github": "https://github.com/ysdatasci"
   },
-  "aboutMe": "I'm Yansong Huang, a master's student in Library and Information Science at Huazhong University of Science and Technology, with an undergraduate background in Information Management and Information Systems from Central China Normal University. My current research focuses on knowledge graphs. I'm interested in turning data and AI capabilities into useful products. Through B2B SaaS product and data engineering internships, I've worked on competitive research, requirements analysis, prototyping and release acceptance, while building a technical foundation in SQL, data modeling and real-time processing. I aim to work in AI product management and AI-driven data products, connecting user needs with practical technical solutions.",
+  "aboutMe": "I'm Eason Huang, a master's student in Library and Information Science at Huazhong University of Science and Technology, with an undergraduate background in Information Management and Information Systems from Central China Normal University. My current research focuses on knowledge graphs. I'm interested in turning data and AI capabilities into useful products. Through B2B SaaS product and data engineering internships, I've worked on competitive research, requirements analysis, prototyping and release acceptance, while building a technical foundation in SQL, data modeling and real-time processing. I aim to work in AI product management and AI-driven data products, connecting user needs with practical technical solutions.",
   "skillGroups": [
     {
       "name": "Product Design & Delivery",

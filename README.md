@@ -1,4 +1,4 @@
-# Yansong Huang / 黄彦松 · Portfolio
+# Eason Huang / 黄彦松 · Portfolio
 
 基于 DevPortfolio、Astro 5 和 Tailwind CSS 4。英文和中文使用独立 Git 分支维护，部署时组合为一个站点，保留语言切换。
 
