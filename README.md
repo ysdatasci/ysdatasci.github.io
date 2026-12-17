@@ -1,13 +1,13 @@
 # Yansong Huang / 黄彦松 · Portfolio
 
-基于 DevPortfolio、Astro 5 和 Tailwind CSS 4。英文和中文使用独立 Git 分支维护，部署时组合为一个站点，保留语言切换。
+基于 DevPortfolio、Astro 5 和 Tailwind CSS 4。英文和中文使用独立 Git 分支维护，通过完整域名链接切换语言，支持 GitHub Pages 与 EdgeOne 分别部署。
 
 ## 分支
 
 | 分支 | 用途 | 线上主页 |
 | --- | --- | --- |
 | `main` | 英文网页与英文简历，默认发布版本 | `https://ysdatasci.github.io/` |
-| `codex/chinese` | 中文网页与中文简历 | `https://ysdatasci.github.io/zh/` |
+| `codex/chinese` | 中文网页与中文简历 | `https://huangyansong.dpdns.org/` |
 | `codex/english-backup` | 本次拆分前的英文首页版本快照，提交 `61f99fc` | 不自动部署 |
 
 每个语言分支只保存本语言的 `src/data/profile.json` 和简历 PDF。备份分支保留拆分前的原始目录与双语配置，不参与日常更新。
@@ -24,16 +24,22 @@ npm run build
 npm run preview
 ```
 
-两个语言分支在本地均从 `/` 显示各自语言，简历预览位于 `/resume/`。线上语言切换需要两个分支的部署产物共同提供。
+两个语言分支在本地均从 `/` 显示各自语言，简历预览位于 `/resume/`。本地与线上均使用完整正式网址切换语言，另一语言的简历也从对应站点获取，不依赖当前平台读取另一个分支。
 
-本地开发时，语言切换和另一语言的简历链接打开线上对应版本，避免切回当前分支的本地根目录或访问不存在的文件。线上构建仍使用站内相对路径，在两个分支的组合产物之间切换。
+## 正式域名与 EdgeOne
+
+- 英文：`https://ysdatasci.github.io/`，源分支 `main`。
+- 中文：`https://huangyansong.dpdns.org/`，源分支 `codex/chinese`。
+- `src/sites.json` 集中维护域名；页面 canonical、分享地址、语言切换和另一语言的简历链接使用这份配置。
+- EdgeOne 只需部署 `codex/chinese`，构建命令 `npm run build`，输出目录 `dist`，Node.js 22；`SITE_BASE` 留空或设为 `/`，不要设为 `/zh`。
+- 中文主页和简历预览分别位于中文域名的 `/`、`/resume/`。
 
 ## 更新内容
 
 1. 切换到需要修改的语言分支：`git switch main` 或 `git switch codex/chinese`。
 2. 修改 `src/data/profile.json`。`locale` 标识分支语言，其他字段包含个人资料、实习、项目、研究、教育、荣誉与证书。
 3. 如需更新简历，执行 `npm run resume:pdf`，检查后提交 PDF 和网页源码。
-4. 推送当前分支。任一语言分支更新都会重新构建并发布两种语言。
+4. 推送当前分支。GitHub Actions 自动发布，EdgeOne 按其项目中的中文分支部署设置更新。
 
 `src/config.ts` 管理界面文案与路径；`src/layouts/Portfolio.astro` 和 `src/layouts/Resume.astro` 分别为网页、两页 A4 简历模板；`src/components/` 为页面组件。
 
@@ -47,13 +53,13 @@ npm run preview
 
 ## GitHub Pages
 
-`.github/workflows/deploy.yml` 在 `main` 或 `codex/chinese` 更新时运行：
+`.github/workflows/deploy.yml` 保留 GitHub 上原有 `/zh/` 兼容镜像，在 `main` 或 `codex/chinese` 更新时运行：
 
 - 检出 `main`，检查并构建英文页面到站点根目录。
 - 检出 `codex/chinese`，使用 `SITE_BASE=/zh` 构建中文页面到 `/zh/`。
 - 合并两份构建产物，并通过 GitHub Pages 发布。
 
-Pages 发布源为 GitHub Actions。`github-pages` 环境允许 `main` 与 `codex/chinese` 发布；备份分支不触发自动部署。域名在 `astro.config.mjs` 配置。
+Pages 发布源为 GitHub Actions。`github-pages` 环境允许 `main` 与 `codex/chinese` 发布；备份分支不触发自动部署。正式域名在 `src/sites.json` 配置，`astro.config.mjs` 按当前分支语言读取。切换按钮始终指向正式域名，不依赖 `/zh/` 镜像。
 
 ## 模板与素材
 
