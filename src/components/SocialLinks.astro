@@ -1,9 +1,13 @@
 ---
-import { siteConfig } from "../config";
+import { getSiteConfig, getLabels, type Locale } from "../config";
+interface Props { locale?: Locale; }
+const { locale = "en" } = Astro.props;
+const siteConfig = getSiteConfig(locale);
+const ui = getLabels(locale);
 const links = [
   {
     href: `mailto:${siteConfig.social.email}`,
-    label: "发送邮件",
+    label: ui.email,
     path: "M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z M3 7l9 6l9 -6",
   },
   {
@@ -13,7 +17,7 @@ const links = [
   },
   {
     href: `tel:${siteConfig.social.phone}`,
-    label: "拨打电话",
+    label: ui.phone,
     path: "M4 4h4l2 5l-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v4a2 2 0 0 1 -2 2A16 16 0 0 1 2 6a2 2 0 0 1 2 -2",
   },
 ];

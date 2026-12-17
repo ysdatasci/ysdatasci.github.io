@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "resume:pdf": "npm run build && node scripts/export-resumes.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "playwright": "^1.66.0",
     "typescript": "^5.9.3"
   },
   "engines": {

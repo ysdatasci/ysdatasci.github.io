@@ -1,0 +1,164 @@
+{
+  "name": "Yansong Huang",
+  "title": "AI Products · Knowledge Graphs · Data Science",
+  "description": "Yansong Huang's portfolio: a master's student at Huazhong University of Science and Technology researching knowledge graphs and exploring AI and data products. Experience in B2B SaaS, data engineering and real-time analytics.",
+  "accentColor": "#1d4ed8",
+  "location": "Master's student · Huazhong University of Science and Technology",
+  "focus": "Career interests: AI Product Management / AI & Data Products",
+  "resume": "/assets/resumes/yansong-huang-resume-en.pdf",
+  "social": {
+    "email": "yansonghuang789@gmail.com",
+    "phone": "+8615872272358",
+    "phoneLabel": "+86 158 7227 2358",
+    "github": "https://github.com/ysdatasci"
+  },
+  "aboutMe": "I'm Yansong Huang, a master's student in Library and Information Science at Huazhong University of Science and Technology, with an undergraduate background in Information Management and Information Systems from Central China Normal University. My current research focuses on knowledge graphs. I'm interested in turning data and AI capabilities into useful products. Through B2B SaaS product and data engineering internships, I've worked on competitive research, requirements analysis, prototyping and release acceptance, while building a technical foundation in SQL, data modeling and real-time processing. I aim to work in AI product management and AI-driven data products, connecting user needs with practical technical solutions.",
+  "skillGroups": [
+    {
+      "name": "Product Design & Delivery",
+      "description": "Competitive research, requirements analysis and MVP scoping for B2B SaaS; prototypes, PRDs, UML diagrams and acceptance checklists; coordination with engineering and QA.",
+      "tools": ["Axure", "Figma", "PRDs", "UML", "ZenTao"]
+    },
+    {
+      "name": "AI & Knowledge Graphs",
+      "description": "Knowledge graph research, graph construction and skill-matching analysis. Prompt engineering, Skills, MCP and AI coding tools to support product prototypes and documentation.",
+      "tools": ["Knowledge Graphs", "Cosine Similarity", "Prompt Engineering", "Skills / MCP", "Claude Code", "Codex"]
+    },
+    {
+      "name": "Analytics & Metrics",
+      "description": "Define business metrics, collect and clean data from multiple sources, perform statistical analysis and visualization, and turn findings into product questions and improvement proposals.",
+      "tools": ["SQL", "Python", "Pandas", "Excel", "Power BI", "Tableau", "SPSS / Stata"]
+    },
+    {
+      "name": "Data Engineering",
+      "description": "Practical experience with ETL, layered warehouse modeling, SQL optimization and orchestration. Understanding of lakehouse architecture and real-time pipelines supports technical product discussions.",
+      "tools": ["PySpark / Spark", "Flink SQL", "Kafka", "Airflow", "Doris / Iceberg", "MySQL / Hive", "Docker"]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Beijing Shanzhi Technology",
+      "title": "AI Product Intern",
+      "dateRange": "May 2026 - Jul 2026",
+      "bullets": [
+        "Worked on short-link and lending customer-acquisition SaaS products, covering requirements, solution design, engineering coordination and release acceptance. Tracked the requirements lifecycle in ZenTao.",
+        "Improved 8 core pages of the short-link product, produced 3 PRD versions and UML diagrams for subscription plans, delivered 3 features including plan creation and quota allocation, and resolved 22 interaction issues through production delivery.",
+        "Restructured the lending product's three-level admin menu and delivered 18 improvements across PC and mobile, including repayment reminders, application rejection feedback and early repayment workflows.",
+        "Researched 6 competitors for a cross-border SCRM initiative, wrote the research report, defined merchant and admin product structures, and scoped the first MVP.",
+        "Used Codex and Claude Code for prototypes, mock pages and requirements documentation; developed reusable prompts, PRD templates and AI usage guidelines."
+      ]
+    },
+    {
+      "company": "Huada Bosi Technology",
+      "title": "Data Engineering Intern",
+      "dateRange": "Oct 2025 - Jan 2026",
+      "bullets": [
+        "Contributed to a lakehouse data platform for asset and contract operations, translating business requirements and metric definitions into ETL pipelines, reports, alerts and APIs.",
+        "Reworked a contract-bill alert for payments due within 3 days. Applied index range scans and correlated-subquery snapshots to FIFO fund-pool calculations, reducing query response time from 30 seconds to milliseconds and adding contract-status filters.",
+        "Developed and migrated 10+ Airflow DAGs, resolved timezone inconsistencies, and improved scheduling logic and core functions.",
+        "Handled 20+ operational requests covering permissions, payment alerts, occupancy and vacancy metrics. Contributed to the Dongfeng Lear API platform and improved batch contract insertion speed by 90%."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Real-Time E-commerce Behavior Analytics",
+      "role": "Real-time stream processing development",
+      "dateRange": "Apr 2026 - May 2026",
+      "description": "Implemented hourly transaction value, 10-minute unique visitors and category sales metrics. Used Flink SQL for watermarks, event-time windows and UV deduplication, with JDBC Lookup Joins against 5,000+ product-category dimension records. Deployed six types of middleware with Docker Compose, connecting Kafka ingestion, Flink computation, MySQL enrichment and Elasticsearch storage, and validated stored results.",
+      "link": "",
+      "skills": ["Metric Design", "Flink SQL", "Kafka", "MySQL", "Elasticsearch", "Docker Compose"]
+    },
+    {
+      "name": "Nanhu Easy Meals",
+      "role": "Product manager / project management",
+      "dateRange": "Feb 2024 - May 2024",
+      "description": "Designed a campus food-delivery system to address congestion during peak dining hours, with a WeChat mini program for students and a web administration interface. Managed the project and participated in user research, product modeling, implementation and testing, organizing core features for menu management, order processing and business reporting.",
+      "link": "",
+      "skills": ["User Research", "Product Modeling", "Project Management", "UML", "Java / Python", "MySQL"]
+    },
+    {
+      "name": "Outfit Journal · fit_check",
+      "role": "Personal product exploration",
+      "dateRange": "Ongoing exploration",
+      "description": "Exploring AI outfit recommendations and outfit logging around users' own wardrobes, turning everyday needs for clothing organization, outfit selection and record keeping into lightweight product features.",
+      "link": "",
+      "skills": ["AI Recommendations", "User Scenarios", "Product Design"]
+    },
+    {
+      "name": "Nutrition Tracker · calorie_calculate",
+      "role": "Personal open-source project",
+      "dateRange": "Ongoing",
+      "description": "A calorie-tracking and diet-management platform for fitness enthusiasts, supporting energy-expenditure calculations, nutrition analysis and structured records. Explores how data tools can support everyday health management.",
+      "link": "https://github.com/ysdatasci/calorie_calculate",
+      "skills": ["Data Calculations", "Nutrition Analysis", "Web App"]
+    },
+    {
+      "name": "Hanzi Stroke Master",
+      "role": "Personal open-source project",
+      "dateRange": "Ongoing",
+      "description": "Automates the creation of Chinese handwriting practice materials, including grid-based stroke-order worksheets, numbered strokes and document export.",
+      "link": "https://github.com/ysdatasci/hanzi-stroke-master",
+      "skills": ["Requirements Analysis", "Document Generation", "Education Tools", "Automation"]
+    }
+  ],
+  "research": [
+    {
+      "name": "AI Talent Development Pathways",
+      "role": "Multi-source data processing and model analysis",
+      "dateRange": "Dec 2024 - Apr 2025",
+      "description": "Investigated the mismatch between AI talent supply and demand using 40,000+ recruitment, company and course records. Cleaned and normalized the data, then constructed job-skill and major-course-skill knowledge graphs. Used cosine similarity to assess skill gaps between employer demand and university curricula, informing a development framework involving society, employers, universities and individuals.",
+      "link": "",
+      "skills": ["Knowledge Graphs", "Skill Matching", "Cosine Similarity", "Python", "Multi-source Analytics"]
+    },
+    {
+      "name": "Typhoon Yagi Social Media Intelligence",
+      "role": "Independent data mining and analysis",
+      "dateRange": "Sep 2024 - Oct 2024",
+      "description": "Collected 609 public-opinion records from platforms including Weibo, Bilibili and Xiaohongshu, alongside sentiment analysis, activity measurement and keyword extraction on 58,322 text records. Visualized propagation and sentiment patterns in Tableau and produced an analysis report with recommendations for emergency communication.",
+      "link": "",
+      "skills": ["SnowNLP", "TF-IDF", "Tableau", "Social Media Analysis"]
+    },
+    {
+      "name": "Community Eldercare Service Models",
+      "role": "Project lead",
+      "dateRange": "Sep 2023 - Dec 2024",
+      "description": "Led fieldwork across 9 communities and 9 parks in Wuhan, collecting 2,500+ questionnaires and over 40,000 Chinese characters of field notes. Used statistical analysis to identify gaps between eldercare resources and service needs, and proposed service models including time banking and smart eldercare.",
+      "link": "",
+      "skills": ["User Research", "Team Coordination", "Statistical Analysis", "Service Design"]
+    }
+  ],
+  "education": [
+    {
+      "school": "Huazhong University of Science and Technology",
+      "emblem": "/assets/schools/hust-emblem.png",
+      "degree": "Master's in Library and Information Science · In progress",
+      "dateRange": "Sep 2026 - Present",
+      "achievements": ["Admitted through postgraduate recommendation; current research focuses on knowledge graphs."]
+    },
+    {
+      "school": "Central China Normal University",
+      "emblem": "/assets/schools/ccnu-emblem.jpg",
+      "degree": "Bachelor's in Information Management and Information Systems",
+      "dateRange": "Sep 2022 - Jun 2026",
+      "achievements": [
+        "Outstanding Graduate, Class of 2026, Central China Normal University.",
+        "Coursework in market research, user experience design, statistics, information organization and knowledge management, databases, natural language processing and information systems development.",
+        "Published 10+ articles with 5,000+ total views as a student media writing-team lead; helped organize student association activities reaching 500+ participants.",
+        "Completed 170.5 hours of volunteer service in areas including urban governance and campus healthcare, as of May 2025."
+      ]
+    }
+  ],
+  "awards": [
+    "2026 · Outstanding Graduate, Central China Normal University",
+    "2025 · University Second Prize, E-commerce Innovation Competition, Business Big Data Analytics Track",
+    "2024 · University Third Prize, Challenge Cup Academic Science and Technology Competition",
+    "2023 · University Bronze Award, Challenge Cup Entrepreneurship Competition",
+    "University Merit Student: 2022-2023, 2023-2024 and 2024-2025",
+    "Shuren Individual Scholarship"
+  ],
+  "certificates": [
+    "CET-4 / CET-6", "National Computer Rank Examination Level 3: Database Technology", "HCCDA-AI",
+    "App Development with Swift Certificate", "Senior High School Mathematics Teaching Qualification", "Mandarin Proficiency Level 2-A", "China C1 Driving License"
+  ]
+}

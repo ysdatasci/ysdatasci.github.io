@@ -38,3 +38,9 @@ body {
   }
   .animate-fade-in { opacity: 1 !important; }
 }
+
+/* Long English section titles wrap without overflowing the template's left column. */
+section > div h2 {
+  overflow-wrap: normal;
+  hyphens: auto;
+}

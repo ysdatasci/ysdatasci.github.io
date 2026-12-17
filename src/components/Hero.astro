@@ -1,11 +1,15 @@
 ---
-import { siteConfig } from "../config";
+import { getSiteConfig, getLabels, type Locale } from "../config";
+interface Props { locale?: Locale; }
+const { locale = "en" } = Astro.props;
+const siteConfig = getSiteConfig(locale);
+const ui = getLabels(locale);
 import SocialLinks from "./SocialLinks.astro";
 ---
 
 <div
   id="hero"
-  class="relative isolate overflow-hidden bg-white py-24 min-h-[560px] md:min-h-[700px] md:h-svh"
+  class="relative isolate overflow-hidden bg-white py-24 min-h-[620px] md:min-h-[760px] md:h-svh"
   style={`--accent-color: ${siteConfig.accentColor}`}
 >
   <!-- Gradient overlay -->
@@ -135,12 +139,12 @@ import SocialLinks from "./SocialLinks.astro";
       <h2
         class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700 animate-fade-in"
       >
-        你好！👋
+        {ui.hello}
       </h2>
       <h1
         class="mt-6 sm:mt-8 md:mt-10 text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tight text-gray-800 animate-fade-in animation-delay-200"
       >
-        我是 <span style={{ color: siteConfig.accentColor }}
+        {ui.intro} <span style={{ color: siteConfig.accentColor }}
           >{siteConfig.name}</span
         >
       </h1>
@@ -156,8 +160,8 @@ import SocialLinks from "./SocialLinks.astro";
   <div
     class="absolute bottom-0 left-0 right-0 p-8 sm:p-12 md:p-24 flex items-center gap-x-2 sm:gap-x-6 md:gap-x-8 text-gray-700 animate-fade-in animation-delay-600"
   >
-    <SocialLinks />
-    <a href={siteConfig.resume} download class="ml-2 whitespace-nowrap text-sm sm:text-base font-medium hover:text-[var(--accent-color)]">下载简历 ↗</a>
+    <SocialLinks locale={locale} />
+    <a href={siteConfig.resume} download class="ml-2 whitespace-nowrap text-sm sm:text-base font-medium hover:text-[var(--accent-color)]">{ui.download} ↗</a>
   </div>
 </div>
 

@@ -1,0 +1,54 @@
+---
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Experience from "../components/Experience.astro";
+import Education from "../components/Education.astro";
+import Awards from "../components/Awards.astro";
+import Footer from "../components/Footer.astro";
+import { getSiteConfig, getLabels, type Locale } from "../config";
+import "../styles/global.css";
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const siteConfig = getSiteConfig(locale);
+const ui = getLabels(locale);
+const site = Astro.site ?? new URL("https://ysdatasci.github.io");
+---
+
+<html lang={locale === "zh" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={siteConfig.description} />
+    <link rel="canonical" href={new URL(locale === "en" ? "/" : "/zh/", site)} />
+    <link rel="alternate" hreflang="en" href={new URL("/", site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL("/zh/", site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL("/", site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === "en" ? "en_US" : "zh_CN"} />
+    <meta property="og:locale:alternate" content={locale === "en" ? "zh_CN" : "en_US"} />
+    <meta property="og:url" content={new URL(locale === "en" ? "/" : "/zh/", site)} />
+    <meta property="og:title" content={`${siteConfig.name} | ${siteConfig.title}`} />
+    <meta property="og:description" content={siteConfig.description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{siteConfig.name} - {siteConfig.title}</title>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">{ui.skip}</a>
+    <Header locale={locale} />
+    <main id="main-content">
+      <Hero locale={locale} />
+      <About locale={locale} />
+      <Experience locale={locale} />
+      <Projects locale={locale} />
+      <Projects locale={locale} id="research" heading={ui.research} items={siteConfig.research} />
+      <Education locale={locale} />
+      <Awards locale={locale} />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

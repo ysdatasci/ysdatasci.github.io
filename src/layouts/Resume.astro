@@ -1,0 +1,159 @@
+---
+import { getSiteConfig, getLabels, type Locale } from "../config";
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const source = getSiteConfig(locale);
+const data: typeof source = JSON.parse(JSON.stringify(source).replace(/[—–‑]/g, "-"));
+const ui = getLabels(locale);
+const home = locale === "en" ? "/" : "/zh/";
+const alternate = locale === "en" ? "/zh/resume/" : "/resume/";
+---
+<!doctype html>
+<html lang={locale === "en" ? "en" : "zh-CN"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={data.description} />
+    <title>{data.name} | {ui.resumeTitle}</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(locale === "en" ? "/resume/" : "/zh/resume/", Astro.site)} />
+  </head>
+  <body>
+    <nav class="toolbar" aria-label={ui.mainNav}>
+      <a href={home}>← {locale === "en" ? "Portfolio" : "个人主页"}</a>
+      <div>
+        <a href={alternate}>{ui.switchText}</a>
+        <a href={data.resume} download>{ui.downloadPdf}</a>
+        <button type="button" id="print-resume">{locale === "en" ? "Print" : "打印"}</button>
+      </div>
+    </nav>
+    <main>
+      <section class="sheet" aria-label={locale === "en" ? "Résumé page 1" : "简历第 1 页"}>
+        <header class="identity">
+          <p class="eyebrow">{locale === "en" ? "AI PRODUCTS / KNOWLEDGE GRAPHS / DATA SCIENCE" : "AI 产品 / 知识图谱 / 数据科学"}</p>
+          <h1>{data.name}</h1>
+          <p class="target">{data.focus}</p>
+          <div class="contact">
+            <a href={`mailto:${data.social.email}`}>{data.social.email}</a>
+            <span>·</span><a href={`tel:${data.social.phone}`}>{data.social.phoneLabel}</a>
+            <span>·</span><a href={data.social.github}>github.com/ysdatasci</a>
+          </div>
+        </header>
+        <section>
+          <h2>{ui.profile}</h2>
+          <p>{ui.resumeProfile}</p>
+        </section>
+        <section>
+          <h2>{ui.education}</h2>
+          {data.education.map((edu) => (
+            <article>
+              <div class="row"><h3>{edu.school}</h3><span class="date">{edu.dateRange}</span></div>
+              <p>{edu.degree}</p>
+              <p class="muted">{edu.achievements[0]}</p>
+            </article>
+          ))}
+        </section>
+        <section>
+          <h2>{ui.experience}</h2>
+          {data.experience.map((exp) => (
+            <article>
+              <div class="row"><h3>{exp.company}</h3><span class="date">{exp.dateRange}</span></div>
+              <p class="role">{exp.title}</p>
+              <ul>{exp.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+            </article>
+          ))}
+        </section>
+        <footer>{data.name}<span>1 / 2</span></footer>
+      </section>
+      <section class="sheet" aria-label={locale === "en" ? "Résumé page 2" : "简历第 2 页"}>
+        <header class="continued"><strong>{data.name}</strong><span>{data.title}</span></header>
+        <section>
+          <h2>{ui.selectedProjects}</h2>
+          {data.projects.slice(0, 2).map((project) => (
+            <article>
+              <div class="row"><h3>{project.name}</h3><span class="date">{project.dateRange}</span></div>
+              <p class="role">{project.role}</p>
+              <p>{project.description}</p>
+            </article>
+          ))}
+        </section>
+        <section>
+          <h2>{ui.research}</h2>
+          {data.research.map((project) => (
+            <article>
+              <div class="row"><h3>{project.name}</h3><span class="date">{project.dateRange}</span></div>
+              <p>{project.description}</p>
+            </article>
+          ))}
+        </section>
+        <section>
+          <h2>{ui.skills}</h2>
+          {data.skillGroups.map(group => <p class="skill"><strong>{group.name}: </strong>{group.tools.join(" · ")}</p>)}
+        </section>
+        <section>
+          <h2>{ui.honors}</h2>
+          <ul class="compact">{data.awards.map(award => <li>{award}</li>)}</ul>
+        </section>
+        <section>
+          <h2>{ui.certificates}</h2>
+          <p class="certificates">{data.certificates.join(" · ")}</p>
+        </section>
+        <footer>{data.social.email}<span>2 / 2</span></footer>
+      </section>
+    </main>
+    <script>
+      document.getElementById("print-resume")?.addEventListener("click", () => window.print());
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef1f6; color: #182536; font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 9.5pt; line-height: 1.42; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .toolbar { max-width: 210mm; margin: 20px auto; padding: 0 12px; display: flex; justify-content: space-between; gap: 20px; font-size: 13px; }
+  .toolbar div { display: flex; gap: 16px; align-items: center; }
+  button { font: inherit; background: #1d4ed8; color: #fff; border: 0; border-radius: 5px; padding: 7px 12px; cursor: pointer; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 0 auto 24px; padding: 13mm 15mm 17mm; position: relative; background: #fff; box-shadow: 0 3px 20px #18253612; }
+  .identity { border-bottom: 2px solid #1d4ed8; padding-bottom: 9pt; margin-bottom: 11pt; }
+  .eyebrow { font-size: 8pt; letter-spacing: 1.1pt; color: #1d4ed8; font-weight: 700; }
+  h1 { margin: 3pt 0 2pt; font-size: 27pt; line-height: 1.2; letter-spacing: -0.5pt; }
+  .target { font-size: 10pt; color: #42526a; margin-bottom: 5pt; }
+  .contact { display: flex; flex-wrap: wrap; column-gap: 7pt; font-size: 8.5pt; }
+  h2 { margin: 11pt 0 5pt; font-size: 10.5pt; color: #1d4ed8; border-bottom: 1px solid #dbe3f0; padding-bottom: 3pt; letter-spacing: 0.3pt; }
+  h3 { margin: 0; font-size: 10pt; line-height: 1.35; }
+  p { margin: 2pt 0; }
+  article { margin-top: 7pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .date { flex-shrink: 0; color: #64748b; font-size: 8.5pt; white-space: nowrap; }
+  .role { font-weight: 600; color: #42526a; }
+  .muted { color: #526276; font-size: 9pt; }
+  ul { margin: 4pt 0 0; padding-left: 12pt; }
+  li { margin: 2pt 0; padding-left: 1pt; }
+  footer { position: absolute; bottom: 8mm; left: 15mm; right: 15mm; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 5pt; font-size: 8pt; color: #718096; }
+  .continued { display: flex; justify-content: space-between; gap: 12pt; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 8pt; margin-bottom: 9pt; font-size: 10pt; }
+  .continued span { font-size: 8pt; color: #64748b; }
+  .skill { margin: 3pt 0; font-size: 9pt; }
+  .compact { columns: 2; column-gap: 20pt; }
+  .compact li { break-inside: avoid; font-size: 8.5pt; }
+  .certificates { font-size: 8.5pt; color: #42526a; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .toolbar { display: none; }
+    .sheet { width: 210mm; height: 297mm; margin: 0; box-shadow: none; break-after: page; }
+    .sheet:last-child { break-after: auto; }
+    h2, h3 { break-after: avoid; }
+    article { break-inside: avoid; }
+  }
+  @media screen and (max-width: 800px) {
+    .sheet { width: 100%; min-height: auto; padding: 28px 22px 60px; }
+    .toolbar { flex-wrap: wrap; }
+    .toolbar div { flex-wrap: wrap; }
+    .row { flex-direction: column; gap: 1pt; }
+    .continued { flex-wrap: wrap; }
+    .compact { columns: 1; }
+  }
+</style>

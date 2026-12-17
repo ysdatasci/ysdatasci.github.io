@@ -1,11 +1,15 @@
 ---
-import { siteConfig } from "../config";
+import { getSiteConfig, getLabels, type Locale, type SiteConfig } from "../config";
 interface Props {
+  locale?: Locale;
   id?: string;
   heading?: string;
-  items?: typeof siteConfig.projects;
+  items?: SiteConfig["projects"];
 }
-const { id = "projects", heading = "产品与数据实践", items = siteConfig.projects } = Astro.props;
+const { locale = "en", id = "projects" } = Astro.props;
+const siteConfig = getSiteConfig(locale);
+const ui = getLabels(locale);
+const { heading = ui.projects, items = siteConfig.projects } = Astro.props;
 ---
 
 {
@@ -14,7 +18,7 @@ const { id = "projects", heading = "产品与数据实践", items = siteConfig.p
       <div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           <div class="lg:col-span-4">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900">
+            <h2 class:list={["text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900", locale === "en" ? "lg:text-3xl xl:text-5xl" : "xl:text-7xl"]}>
               {heading}
             </h2>
             <div
