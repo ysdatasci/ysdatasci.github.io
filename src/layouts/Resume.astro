@@ -1,5 +1,5 @@
 ---
-import { getSiteConfig, getLabels, getAssetPath, getAlternatePage, type Locale } from "../config";
+import { getSiteConfig, getLabels, getAssetPath, getAlternatePage, getPageUrl, type Locale } from "../config";
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const source = getSiteConfig(locale);
@@ -16,7 +16,7 @@ const alternate = getAlternatePage(locale, "resume");
     <meta name="description" content={data.description} />
     <title>{data.name} | {ui.resumeTitle}</title>
     <link rel="icon" href={getAssetPath("/favicon.svg")} />
-    <link rel="canonical" href={new URL(locale === "en" ? "/resume/" : "/zh/resume/", Astro.site)} />
+    <link rel="canonical" href={getPageUrl(locale, "resume")} />
   </head>
   <body>
     <nav class="toolbar" aria-label={ui.mainNav}>

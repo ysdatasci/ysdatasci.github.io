@@ -1,4 +1,5 @@
 import profile from "./data/profile.json";
+import sites from "./sites.json";
 
 export type Locale = "en" | "zh";
 export type SiteConfig = typeof profile;
@@ -8,22 +9,17 @@ export function getAssetPath(path: string) {
   return `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`;
 }
 
-function resolveLanguageLink(path: string) {
-  // Each branch serves one language locally; the published site contains both.
-  return import.meta.env.DEV
-    ? new URL(path, import.meta.env.SITE || "https://ysdatasci.github.io").href
-    : path;
+export function getPageUrl(locale: Locale = siteLocale, page: "" | "resume" = "") {
+  return new URL(page ? `${page}/` : "", sites[locale]).href;
 }
 
 export function getAlternatePage(locale: Locale = siteLocale, page: "" | "resume" = "") {
-  const prefix = locale === "en" ? "/zh" : "";
-  return resolveLanguageLink(`${prefix}/${page ? `${page}/` : ""}`);
+  return getPageUrl(locale === "en" ? "zh" : "en", page);
 }
 
 export function getAlternateResume(locale: Locale = siteLocale) {
-  return resolveLanguageLink(locale === "en"
-    ? "/zh/assets/resumes/yansong-huang-resume-zh.pdf"
-    : "/assets/resumes/yansong-huang-resume-en.pdf");
+  const otherLocale = locale === "en" ? "zh" : "en";
+  return new URL(`/assets/resumes/yansong-huang-resume-${otherLocale}.pdf`, sites[otherLocale]).href;
 }
 
 const labels = {
