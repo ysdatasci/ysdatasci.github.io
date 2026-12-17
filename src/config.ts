@@ -8,10 +8,22 @@ export function getAssetPath(path: string) {
   return `${import.meta.env.BASE_URL.replace(/\/$/, "")}${path}`;
 }
 
+function resolveLanguageLink(path: string) {
+  // Each branch serves one language locally; the published site contains both.
+  return import.meta.env.DEV
+    ? new URL(path, import.meta.env.SITE || "https://ysdatasci.github.io").href
+    : path;
+}
+
+export function getAlternatePage(locale: Locale = siteLocale, page: "" | "resume" = "") {
+  const prefix = locale === "en" ? "/zh" : "";
+  return resolveLanguageLink(`${prefix}/${page ? `${page}/` : ""}`);
+}
+
 export function getAlternateResume(locale: Locale = siteLocale) {
-  return locale === "en"
+  return resolveLanguageLink(locale === "en"
     ? "/zh/assets/resumes/yansong-huang-resume-zh.pdf"
-    : "/assets/resumes/yansong-huang-resume-en.pdf";
+    : "/assets/resumes/yansong-huang-resume-en.pdf");
 }
 
 const labels = {

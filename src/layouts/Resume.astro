@@ -1,12 +1,12 @@
 ---
-import { getSiteConfig, getLabels, getAssetPath, type Locale } from "../config";
+import { getSiteConfig, getLabels, getAssetPath, getAlternatePage, type Locale } from "../config";
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const source = getSiteConfig(locale);
 const data: typeof source = JSON.parse(JSON.stringify(source).replace(/[—–‑]/g, "-"));
 const ui = getLabels(locale);
 const home = import.meta.env.BASE_URL;
-const alternate = locale === "en" ? "/zh/resume/" : "/resume/";
+const alternate = getAlternatePage(locale, "resume");
 ---
 <!doctype html>
 <html lang={locale === "en" ? "en" : "zh-CN"}>
